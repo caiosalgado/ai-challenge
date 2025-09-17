@@ -48,12 +48,40 @@ if user_msg:
 			role = "human" if msg["role"] == "user" else "ai"
 			langraph_messages.append((role, msg["content"]))
 		
+		print("\n" + "="*80)
+		print("🔵 DEBUG: AGENT INPUT")
+		print("="*80)
+		for i, (role, content) in enumerate(langraph_messages):
+			print(f"{i+1}. [{role.upper()}]: {content[:100]}{'...' if len(content) > 100 else ''}")
+		print("="*80)
+		
 		try:
+			print("🟡 DEBUG: Invoking agent...")
 			result = agent.invoke({"messages": langraph_messages})
+			
+			print("\n" + "="*80)
+			print("🟢 DEBUG: AGENT OUTPUT")
+			print("="*80)
+			print(f"Result type: {type(result)}")
+			print(f"Result keys: {result.keys() if isinstance(result, dict) else 'N/A'}")
+			if isinstance(result, dict) and "messages" in result:
+				print(f"Messages count: {len(result['messages'])}")
+				for i, msg in enumerate(result["messages"]):
+					role = getattr(msg, 'type', 'unknown') if hasattr(msg, 'type') else type(msg).__name__
+					content = getattr(msg, 'content', str(msg)) if hasattr(msg, 'content') else str(msg)
+					print(f"  {i+1}. [{role}]: {content[:200]}{'...' if len(str(content)) > 200 else ''}")
+			print("="*80)
+			
 			# Extract the final AI message from LangGraph response
 			final_message = result["messages"][-1]
 			answer = final_message.content if hasattr(final_message, 'content') else str(final_message)
+			
+			print(f"\n🔵 DEBUG: FINAL ANSWER: {answer}")
+			print("="*80 + "\n")
+			
 		except Exception as e:
+			print(f"\n🔴 DEBUG: ERROR: {type(e).__name__}: {e}")
+			print("="*80 + "\n")
 			st.error(f"Debug: {type(e).__name__}: {e}")
 			answer = "Sorry, I couldn't retrieve data now."
 		# Append and display the model's text verbatim

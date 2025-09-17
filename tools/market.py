@@ -31,6 +31,7 @@ def resolve_ticker_yf(
 	Usa yfinance.Search com fuzzy search para converter texto impreciso em ticker(s) do Yahoo.
 	Retorna best_symbol e uma lista ranqueada de candidatos.
 	"""
+	print(f"🔍 TOOL: resolve_ticker_yf('{query}')")
 	allowed_types = allowed_types or ["EQUITY", "CRYPTOCURRENCY", "ETF"]
 
 	# 1) Buscar no Yahoo com fuzzy
@@ -75,12 +76,14 @@ def resolve_ticker_yf(
 
 	ranked.sort(key=lambda x: x["score"], reverse=True)
 	best = ranked[0] if ranked else None
-	return {
+	result = {
 		"input_query": query,
 		"best_symbol": best["symbol"] if best else None,
 		"best": best,
 		"candidates": ranked[:max_candidates],
 	}
+	print(f"🔍 TOOL: resolve_ticker_yf result: best_symbol='{result['best_symbol']}'")
+	return result
 
 
 def get_quote(ticker: str) -> Dict[str, Any]:
@@ -89,6 +92,7 @@ def get_quote(ticker: str) -> Dict[str, Any]:
 	Returns a dict with keys: ticker (upper), price (float), note (semantics).
 	Raises ValueError when no data is available.
 	"""
+	print(f"🔧 TOOL: get_quote('{ticker}')")
 	t = yf.Ticker(ticker)
 	price: float | None = None
 
@@ -105,11 +109,14 @@ def get_quote(ticker: str) -> Dict[str, Any]:
 		_ensure_non_empty(df, f"Not found: {ticker}")
 		price = float(df["Close"].iloc[-1])
 
-	return {"ticker": ticker.upper(), "price": price, "note": ""}
+	result = {"ticker": ticker.upper(), "price": price, "note": ""}
+	print(f"🔧 TOOL: get_quote result: {result}")
+	return result
 
 
 def get_history(ticker: str, period: str = "5d") -> List[Dict[str, Any]]:
 	"""Return daily close series for valid periods: 1d,5d,1mo,3mo,6mo,1y,2y,5y."""
+	print(f"📈 TOOL: get_history('{ticker}', '{period}')")
 	df = yf.Ticker(ticker).history(period=period, auto_adjust=False)
 	_ensure_non_empty(df, f"No data for {ticker} in period={period}")
 	series: List[Dict[str, Any]] = []
@@ -142,6 +149,7 @@ def moving_average(ticker: str, window: int = 20, period: str = "3mo") -> Dict[s
 
 def pct_change_vs_yesterday(ticker: str) -> Dict[str, Any]:
 	"""Compute percentage change vs previous close using recent history."""
+	print(f"📊 TOOL: pct_change_vs_yesterday('{ticker}')")
 	df = yf.Ticker(ticker).history(period="5d", auto_adjust=False)
 	if df is None or len(df) < 2:
 		raise ValueError("Insufficient data for pct change")
