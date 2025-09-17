@@ -35,6 +35,10 @@ if user_msg:
 	# Append user message verbatim
 	st.session_state.messages.append({"role": "user", "content": user_msg})
 
+	# Render the just-submitted user message immediately (so it appears in order)
+	with st.chat_message("user"):
+		st.markdown(user_msg)
+
 	with st.chat_message("assistant"):
 		# Convert Streamlit message history to LangGraph format
 		langraph_messages = []
@@ -43,9 +47,10 @@ if user_msg:
 		today = datetime.now().strftime("%Y-%m-%d")
 		langraph_messages.append(("system", f"Today is {today}. {STYLE_PROMPT}"))
 		
-		# Convert conversation history
+
+		# Convert conversation history using user/assistant roles for the agent
 		for msg in st.session_state.messages:
-			role = "human" if msg["role"] == "user" else "ai"
+			role = "user" if msg["role"] == "user" else "assistant"
 			langraph_messages.append((role, msg["content"]))
 		
 		print("\n" + "="*80)
