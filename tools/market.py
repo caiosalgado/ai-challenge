@@ -23,18 +23,18 @@ def _ensure_non_empty(df: pd.DataFrame, error_msg: str) -> None:
 
 def resolve_ticker_yf(
 	query: str,
-	preferred_exchanges: Optional[List[str]] = None,   # ex.: ['NasdaqGS','NYQ','SAO']
-	allowed_types: Optional[List[str]] = None,         # ex.: ['EQUITY','ETF']
+    preferred_exchanges: Optional[List[str]] = None,   # e.g.: ['NasdaqGS','NYQ','SAO']
+    allowed_types: Optional[List[str]] = None,         # e.g.: ['EQUITY','ETF']
 	max_candidates: int = 10
 ) -> Dict[str, Any]:
 	"""
-	Usa yfinance.Search com fuzzy search para converter texto impreciso em ticker(s) do Yahoo.
-	Retorna best_symbol e uma lista ranqueada de candidatos.
+    Use yfinance.Search with fuzzy search to convert imprecise text into Yahoo ticker symbols.
+    Returns best_symbol and a ranked list of candidate matches.
 	"""
 	print(f"🔍 TOOL: resolve_ticker_yf('{query}')")
 	allowed_types = allowed_types or ["EQUITY", "CRYPTOCURRENCY", "ETF"]
 
-	# 1) Buscar no Yahoo com fuzzy
+    # 1) Query Yahoo with fuzzy search
 	s = yf.Search(
 		query,
 		enable_fuzzy_query=True,
@@ -49,7 +49,7 @@ def resolve_ticker_yf(
 	)
 	quotes = getattr(s, "quotes", None) or []
 
-	# 2) Rank simples por similaridade + leve boost de exchange preferida
+    # 2) Simple ranking by name similarity + small boost for preferred exchanges
 	def score_name(name: Optional[str], q: str) -> float:
 		if not name:
 			return 0.0

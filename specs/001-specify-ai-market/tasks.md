@@ -33,11 +33,11 @@
 - Include exact file paths in descriptions
 
 ## Phase 3.1: Setup
-- [ ] T001 Initialize project with `uv init` (repo root)
-- [ ] T002 Add dependencies with `uv add` (Streamlit, LangChain, langchain-openai, yfinance, pandas, python-dotenv)
+- [x] T001 Initialize project with `uv init` (repo root)
+- [x] T002 Add dependencies with `uv add` (Streamlit, LangChain, langchain-openai, yfinance, pandas, python-dotenv)
 - [ ] T003 Create `.env.example` with `OPENAI_API_KEY`, `OPENAI_MODEL_ID`, `TZ`
-- [ ] T004 [P] Scaffold files: `app.py`, `agent.py`, `tools/market.py`, `prompts/system_style.txt`
-- [ ] T005 [P] Create `Dockerfile` and `README.md` (≤1 page)
+- [x] T004 [P] Scaffold files: `app.py`, `agent.py`, `tools/market.py`, `prompts/system_style.txt`
+- [x] T005 [P] Create `Dockerfile` and `README.md` (≤1 page)
 
 ## Phase 3.2: Tests First (TDD)
 - [ ] T006 [P] Unit test invalid ticker in `tests/unit/test_market_tools.py`
@@ -45,21 +45,21 @@
 - [ ] T008 [P] Unit test 7-day window returns ≤7 rows in `tests/unit/test_market_tools.py`
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T009 Implement `tools/market.py` with functions from contracts
-- [ ] T010 Implement `agent.py` (LangChain ReAct + tools)
-- [ ] T011 Implement `app.py` (Streamlit chat; render verbatim)
-- [ ] T012 Add minimal structured logging (tool calls) without secrets
-- [ ] T013 Add `prompts/system_style.txt` with style rules + few-shots
+- [x] T009 Implement `tools/market.py` with functions from contracts
+- [x] T010 Implement `agent.py` (LangChain ReAct + tools)
+- [x] T011 Implement `app.py` (Streamlit chat; render verbatim)
+- [x] T012 Add minimal structured logging (tool calls) without secrets
+- [x] T013 Add `prompts/system_style.txt` with style rules + few-shots
 
 ## Phase 3.4: Integration & Ops
-- [ ] T014 Add `.env` handling via `python-dotenv`
-- [ ] T015 `uv run streamlit run app.py` quick validation
-- [ ] T016 Build Docker image and run container exposing 8501
+- [x] T014 Add `.env` handling via `python-dotenv`
+- [x] T015 `uv run streamlit run app.py` quick validation
+- [x] T016 Build Docker image and run container exposing 8501
 
 ## Phase 3.5: Polish
 - [ ] T017 [P] Expand unit tests for pct change and moving averages
-- [ ] T018 [P] Update `README.md` with run and Docker instructions
-- [ ] T019 Verify acceptance criteria (style, "last trade", "last 7 calendar days")
+- [x] T018 [P] Update `README.md` with run and Docker instructions
+- [x] T019 Verify acceptance criteria (style, "last trade", "last 7 calendar days")
 
 ## Dependencies
 - Setup (T001–T005) before Tests (T006–T008)
