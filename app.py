@@ -36,12 +36,20 @@ if user_msg:
 	st.session_state.messages.append({"role": "user", "content": user_msg})
 
 	with st.chat_message("assistant"):
-		# Use LangGraph agent API with messages format
-		# Add current date context for "yesterday", "today" calculations
+		# Convert Streamlit message history to LangGraph format
+		langraph_messages = []
+		
+		# Add date context to system
 		today = datetime.now().strftime("%Y-%m-%d")
-		context_msg = f"Today is {today}. {user_msg}"
+		langraph_messages.append(("system", f"Today is {today}. {STYLE_PROMPT}"))
+		
+		# Convert conversation history
+		for msg in st.session_state.messages:
+			role = "human" if msg["role"] == "user" else "ai"
+			langraph_messages.append((role, msg["content"]))
+		
 		try:
-			result = agent.invoke({"messages": [("user", context_msg)]})
+			result = agent.invoke({"messages": langraph_messages})
 			# Extract the final AI message from LangGraph response
 			final_message = result["messages"][-1]
 			answer = final_message.content if hasattr(final_message, 'content') else str(final_message)
